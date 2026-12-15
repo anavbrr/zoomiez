@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoomiez · Buscador de proveedores</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<script async src="https://cse.google.com/cse.js?cx=71a2cf33326be4df4"></script>
+
+<style>
+/* Paleta inspirada en Catppuccin: cambia los colores aquí */
+  
+:root{
+  --base:#eff1f5;
+  --card:#ffffff;
+  --text:#4c4f69;
+  --sub:#6c6f85;
+  --title:#8839ef;
+  --link:#7a3fd1;
+  --pink:#f5c2e7;
+  --mauve:#cba6f7;
+  --peach:#fab387;
+  --green:#a6e3a1;
+  --yellow:#f9e2af;
+  --blue:#89b4fa;
+  --lav:#b4befe;
+  --rosewater:#f5e0dc
+}
+  
+@media (prefers-color-scheme:dark){
+  :root{
+  --base:#1e1e2e;
+  --card:#313244;
+    --text:#cdd6f4;
+    --sub:#a6adc8;
+    --title:#cba6f7;
+    --link:#b4befe}
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  background:var(--base);
+  color:var(--text);
+  font-family:Nunito,system-ui,sans-serif;
+  padding:32px 16px 120px
+}
+  
+main{
+  max-width:820px;
+  margin:auto;
+  position:relative;
+  z-index:1
+}
+  
+header{
+  text-align:center
+}
+  
+h1{
+  font-family:Fredoka,Nunito,sans-serif;
+  color:var(--title);
+  font-size:clamp(2rem,7vw,3.2rem);
+  margin:8px 0 0
+}
+  
+header p{
+  color:var(--sub);
+  margin:4px 0 0
+}
+  
+.gato{width:96px}
+  
+.card{
+  background:var(--card);
+  border:3px solid var(--pink);
+  border-radius:28px;
+  padding:16px;
+  margin-top:24px;
+  box-shadow:0 10px 0 var(--mauve)
+}
+  
+details{
+  margin-top:36px;text-align:center
+}
+  
+summary{
+  cursor:pointer;
+  font-weight:700;
+  color:var(--title)
+}
+/* Chips de proveedores */
+.chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  justify-content:center;
+  margin-top:16px
+}
+  
+.chips a{
+  text-decoration:none;
+  color:#4c4f69;
+  background:var(--pink);
+  padding:6px 14px;
+  border-radius:99px;
+  font-weight:600;
+  font-size:.9rem
+}
+.chips a:nth-child(5n+2){  background:var(--mauve)}
+.chips a:nth-child(5n+3){background:var(--peach)}
+.chips a:nth-child(5n+4){background:var(--green)}
+.chips a:nth-child(5n){background:var(--blue)}
+.chips a:hover{transform:translateY(-2px)}
+
+.flor{position:fixed;opacity:.8;z-index:0;pointer-events:none}
+  
+.f1{width:130px;top:-30px;left:-30px}
+.f2{width:70px;top:90px;left:6%}
+.f3{width:110px;top:20px;right:-25px}
+.f4{width:90px;bottom:30px;left:4%}
+.f5{width:150px;bottom:-45px;right:-35px}
+.f6{width:60px;top:45%;right:5%}
+  
+.peek{position:fixed;bottom:-14px;z-index:2;pointer-events:none}
+.g2{left:22%}
+.g3{right:18%}
+  
+@media (max-width:1000px){
+  .f2,.f4,.f6,.peek{display:none}
+  .flor{opacity:.5}}
+  
+  /* Elementos de Google */
+  .gsc-control-cse,.gsc-control-cse .gsc-table-result, .gsc-cursor-box,.gsc-above-wrapper-area{
+  background:transparent!important;border-color:transparent!important;font-family:Nunito,sans-serif!important
+}
+  .gsc-results, .gsc-webResult.gsc-result, .gsc-imageResult  {
+  background:transparent!important;border-color:transparent!important;font-family:Nunito,sans-serif!important
+  }
+  .gsc-control-cse{
+    padding:0!important
+    }
+  .gsc-input-box{
+    border:2px solid var(--mauve)!important;
+    border-radius:99px!important;
+    background:#fff!important;
+    padding:4px 14px!important
+  }
+  
+input.gsc-input{
+  font-family:Nunito,sans-serif!important;font-size:16px!important;background-color:#fff!important;color:#4c4f69!important
+}
+  
+.gsc-search-button-v2{background:var(--mauve)!important;border:0!important;border-radius:99px!important;padding:13px 20px!important;cursor:pointer 
+}
+  
+.gsc-search-button-v2 svg{fill:#1e1e2e!important}
+  
+.gs-title,.gs-title *{
+  color:var(--link)!important;font-family:Nunito,sans-serif!important;text-decoration:none!important
+}
+  
+.gs-snippet,.gsc-result-info{
+  color:var(--text)!important;font-family:Nunito,sans-serif!important
+}
+  
+.gs-visibleUrl{
+  color:var(--sub)!important
+}
+  
+.gsc-cursor-page{
+  background:transparent!important;color:var(--link)!important
+}
+
+/* Pestañas de resultados */
+html body .gsc-control-cse .gsc-tabsArea{border:0!important;border-bottom:2px solid var(--mauve)!important;margin:12px 0!important;padding:0 0 8px!important;height:auto!important;overflow:visible!important}
+html body .gsc-control-cse .gsc-tabsArea .gsc-tabHeader{font-family:Nunito,sans-serif!important;font-weight:700!important;height:auto!important;line-height:32px!important;border:0!important;border-radius:99px!important;padding:0 16px!important;margin:0 6px 0 0!important;cursor:pointer}
+html body .gsc-control-cse .gsc-tabsArea .gsc-tabHeader.gsc-tabhActive{background:var(--mauve)!important;color:#1e1e2e!important}
+html body .gsc-control-cse .gsc-tabsArea .gsc-tabHeader.gsc-tabhInactive{background:transparent!important;color:var(--link)!important}
+html body .gsc-control-cse .gsc-tabsArea .gsc-tabHeader.gsc-tabhInactive:hover{background:var(--pink)!important;color:#1e1e2e!important}
+
+/* Ordenar por */
+html body .gsc-control-cse .gsc-orderby-label,html body .gsc-control-cse .gsc-selected-option{color:var(--sub)!important;font-family:Nunito,sans-serif!important}
+html body .gsc-control-cse .gsc-option-menu{background:var(--card)!important;border:2px solid var(--mauve)!important;border-radius:12px!important}
+html body .gsc-control-cse .gsc-option-menu .gsc-option{color:var(--text)!important}
+
+</style>
+</head>
+<body>
+<svg class="flor f1" viewBox="0 0 100 100" aria-hidden="true"><g fill="var(--pink)"><ellipse cx="50" cy="24" rx="15" ry="22" transform="rotate(0 50 50)"/><ellipse cx="50" cy="24" rx="15" ry="22" transform="rotate(60 50 50)"/><ellipse cx="50" cy="24" rx="15" ry="22" transform="rotate(120 50 50)"/><ellipse cx="50" cy="24" rx="15" ry="22" transform="rotate(180 50 50)"/><ellipse cx="50" cy="24" rx="15" ry="22" transform="rotate(240 50 50)"/><ellipse cx="50" cy="24" rx="15" ry="22" transform="rotate(300 50 50)"/></g><circle cx="50" cy="50" r="13" fill="var(--yellow)"/></svg>
+  
+<svg class="flor f2" viewBox="0 0 100 100" aria-hidden="true"><g fill="var(--lav)"><ellipse cx="50" cy="24" rx="15" ry="22" transform="rotate(0 50 50)"/><ellipse cx="50" cy="24" rx="15" ry="22" transform="rotate(60 50 50)"/><ellipse cx="50" cy="24" rx="15" ry="22" transform="rotate(120 50 50)"/><ellipse cx="50" cy="24" rx="15" ry="22" transform="rotate(180 50 50)"/><ellipse cx="50" cy="24" rx="15" ry="22" transform="rotate(240 50 50)"/><ellipse cx="50" cy="24" rx="15" ry="22" transform="rotate(300 50 50)"/></g><circle cx="50" cy="50" r="13" fill="var(--yellow)"/></svg>
+  
+<svg class="flor f3" viewBox="0 0 100 100" aria-hidden="true"><g fill="var(--peach)"><ellipse cx="50" cy="24" rx="15" ry="22" transform="rotate(0 50 50)"/><ellipse cx="50" cy="24" rx="15" ry="22" transform="rotate(60 50 50)"/><ellipse cx="50" cy="24" rx="15" ry="22" transform="rotate(120 50 50)"/><ellipse cx="50" cy="24" rx="15" ry="22" transform="rotate(180 50 50)"/><ellipse cx="50" cy="24" rx="15" ry="22" transform="rotate(240 50 50)"/><ellipse cx="50" cy="24" rx="15" ry="22" transform="rotate(300 50 50)"/></g><circle cx="50" cy="50" r="13" fill="var(--yellow)"/></svg>
+
+<svg class="flor f4" viewBox="0 0 100 100" aria-hidden="true"><g fill="var(--mauve)"><ellipse cx="50" cy="24" rx="15" ry="22" transform="rotate(0 50 50)"/><ellipse cx="50" cy="24" rx="15" ry="22" transform="rotate(60 50 50)"/><ellipse cx="50" cy="24" rx="15" ry="22" transform="rotate(120 50 50)"/><ellipse cx="50" cy="24" rx="15" ry="22" transform="rotate(180 50 50)"/><ellipse cx="50" cy="24" rx="15" ry="22" transform="rotate(240 50 50)"/><ellipse cx="50" cy="24" rx="15" ry="22" transform="rotate(300 50 50)"/></g><circle cx="50" cy="50" r="13" fill="var(--yellow)"/></svg>
+
+<svg class="flor f5" viewBox="0 0 100 100" aria-hidden="true"><g fill="var(--blue)"><ellipse cx="50" cy="24" rx="15" ry="22" transform="rotate(0 50 50)"/><ellipse cx="50" cy="24" rx="15" ry="22" transform="rotate(60 50 50)"/><ellipse cx="50" cy="24" rx="15" ry="22" transform="rotate(120 50 50)"/><ellipse cx="50" cy="24" rx="15" ry="22" transform="rotate(180 50 50)"/><ellipse cx="50" cy="24" rx="15" ry="22" transform="rotate(240 50 50)"/><ellipse cx="50" cy="24" rx="15" ry="22" transform="rotate(300 50 50)"/></g><circle cx="50" cy="50" r="13" fill="var(--yellow)"/></svg>
+  
+<svg class="flor f6" viewBox="0 0 100 100" aria-hidden="true"><g fill="var(--pink)"><ellipse cx="50" cy="24" rx="15" ry="22" transform="rotate(0 50 50)"/><ellipse cx="50" cy="24" rx="15" ry="22" transform="rotate(60 50 50)"/><ellipse cx="50" cy="24" rx="15" ry="22" transform="rotate(120 50 50)"/><ellipse cx="50" cy="24" rx="15" ry="22" transform="rotate(180 50 50)"/><ellipse cx="50" cy="24" rx="15" ry="22" transform="rotate(240 50 50)"/><ellipse cx="50" cy="24" rx="15" ry="22" transform="rotate(300 50 50)"/></g><circle cx="50" cy="50" r="13" fill="var(--yellow)"/></svg>
+<main>
+<header>
+<svg class="gato g1" viewBox="0 0 120 110" aria-hidden="true">
+<path d="M18 62 L20 10 L50 30 Q60 27 70 30 L100 10 L102 62 Q104 104 60 104 Q16 104 18 62Z" fill="#bcc0cc"/>
+<path d="M27 24 L30 40 L42 33Z M93 24 L90 40 L78 33Z" fill="var(--rosewater)"/>
+<g stroke="#6c6f85" stroke-width="5" fill="none" stroke-linecap="round">
+<path d="M60 32 V48 M48 33 L51 45 M72 33 L69 45"/>
+<path d="M22 52 L33 56 M98 52 L87 56 M23 91"/></g>
+<g stroke="#4c4f69" stroke-width="3" fill="none" stroke-linecap="round">
+<path d="M37 61 q6 -8 12 0 M71 61 q6 -8 12 0"/>
+<path d="M52 76 q4 6 8 0 q4 6 8 0"/>
+<path d="M10 68 L32 72 M10 82 L32 79 M110 68 L88 72 M110 82 L88 79"/></g>
+<path d="M55 69 h10 l-5 6z" fill="#4c4f69"/>
+</svg>
+<h1>Zoomiez</h1>
+<p>Insumos, equipos e instrumentos de laboratorio</p>
+</header>
+<section class="card"><div class="gcse-search" data-linktarget="_blank"></div></section>
+<details><summary>🌸 Ir directo a un proveedor</summary><div class="chips">
+<a href="https://andesimport.cl/" target="_blank" rel="noopener">andesimport</a>
+<a href="https://www.arquimed.cl/" target="_blank" rel="noopener">arquimed</a>
+<a href="https://www.biodel.cl/" target="_blank" rel="noopener">biodel</a>
+<a href="https://bioquimica.cl/" target="_blank" rel="noopener">bioquimica</a>
+<a href="https://cellzion.cl/" target="_blank" rel="noopener">cellzion</a>
+<a href="https://cientecinstrumentos.cl/" target="_blank" rel="noopener">cientecinstrumentos</a>
+<a href="https://www.cromtek.cl/" target="_blank" rel="noopener">cromtek</a>
+<a href="https://www.dilaco.com/" target="_blank" rel="noopener">dilaco</a>
+<a href="https://genexpress.cl/" target="_blank" rel="noopener">genexpress</a>
+<a href="https://www.glasslab.cl/" target="_blank" rel="noopener">glasslab</a>
+<a href="https://grupobios.cl/" target="_blank" rel="noopener">grupobios</a>
+<a href="https://hannachile.com/" target="_blank" rel="noopener">hannachile</a>
+<a href="https://hesltda.cl/" target="_blank" rel="noopener">hesltda</a>
+<a href="https://incitec.cl/" target="_blank" rel="noopener">incitec</a>
+<a href="https://ineqlab.cl/" target="_blank" rel="noopener">ineqlab</a>
+<a href="https://labquimed.cl/" target="_blank" rel="noopener">labquimed</a>
+<a href="https://ltech.cl/" target="_blank" rel="noopener">ltech</a>
+<a href="https://melvynbecerra.cl/" target="_blank" rel="noopener">melvynbecerra</a>
+<a href="https://mundolab.cl/" target="_blank" rel="noopener">mundolab</a>
+<a href="https://prodelab.cl/" target="_blank" rel="noopener">prodelab</a>
+<a href="https://proimeq.cl/" target="_blank" rel="noopener">proimeq</a>
+<a href="https://quantech.cl/" target="_blank" rel="noopener">quantech</a>
+<a href="https://www.quimicamadrid.cl/" target="_blank" rel="noopener">quimicamadrid</a>
+<a href="https://rslab.cl/" target="_blank" rel="noopener">rslab</a>
+<a href="https://saguchile.com/" target="_blank" rel="noopener">saguchile</a>
+<a href="https://soviquim.cl/" target="_blank" rel="noopener">soviquim</a>
+<a href="https://stalab.cl/" target="_blank" rel="noopener">stalab</a>
+<a href="https://taag-ls.cl/" target="_blank" rel="noopener">taag-ls</a>
+<a href="https://vimaroni.cl/" target="_blank" rel="noopener">vimaroni</a>
+<a href="https://winklerltda.cl/" target="_blank" rel="noopener">winklerltda</a>
+</div></details>
+</main>
+<svg class="gato peek g2" viewBox="0 0 120 110" aria-hidden="true">
+<path d="M18 62 L20 10 L50 30 Q60 27 70 30 L100 10 L102 62 Q104 104 60 104 Q16 104 18 62Z" fill="var(--mauve)"/>
+<path d="M27 24 L30 40 L42 33Z M93 24 L90 40 L78 33Z" fill="var(--rosewater)"/>
+<g stroke="#4c4f69" stroke-width="3" fill="none" stroke-linecap="round">
+<path d="M37 61 q6 -8 12 0 M71 61 q6 -8 12 0"/>
+<path d="M52 76 q4 6 8 0 q4 6 8 0"/>
+<path d="M10 68 L32 72 M10 82 L32 79 M110 68 L88 72 M110 82 L88 79"/></g>
+<path d="M55 69 h10 l-5 6z" fill="#4c4f69"/>
+</svg><svg class="gato peek g3" viewBox="0 0 120 110" aria-hidden="true">
+<path d="M18 62 L20 10 L50 30 Q60 27 70 30 L100 10 L102 62 Q104 104 60 104 Q16 104 18 62Z" fill="var(--pink)"/>
+<path d="M27 24 L30 40 L42 33Z M93 24 L90 40 L78 33Z" fill="var(--rosewater)"/>
+<g stroke="#4c4f69" stroke-width="3" fill="none" stroke-linecap="round">
+<path d="M37 61 q6 -8 12 0 M71 61 q6 -8 12 0"/>
+<path d="M52 76 q4 6 8 0 q4 6 8 0"/>
+<path d="M10 68 L32 72 M10 82 L32 79 M110 68 L88 72 M110 82 L88 79"/></g>
+<path d="M55 69 h10 l-5 6z" fill="#4c4f69"/>
+</svg>
+</body>
+</html>
